@@ -1,10 +1,29 @@
-name: 'Dependency Submission'
+
+name: Dependency Submission
+
 on:
   push:
     branches:
       - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  publish:
-    uses: kenshoo/actions/.github/workflows/callable_dependency_submission_master.yml@master
-    secrets: inherit
+  submit:
+    name: Submit Dependency Graph
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Generate and submit dependency graph
+        uses: gradle/actions/dependency-submission@v4
