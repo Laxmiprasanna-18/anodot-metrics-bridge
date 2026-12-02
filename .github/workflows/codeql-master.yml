@@ -1,11 +1,33 @@
-name: 'CodeQL master'
+
+name: CodeQL master
+
 on:
   push:
     branches:
       - master
   workflow_dispatch:
 
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: read
+
 jobs:
   analyze:
-    uses: kenshoo/actions/.github/workflows/callable_codeql.yml@master
-    secrets: inherit
+    name: Analyze Java Code
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: java-kotlin
+
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
